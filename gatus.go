@@ -69,8 +69,11 @@ func (s *GatusSink) Report(ctx context.Context, h Health) error {
 		q.Set("error", h.Message)
 	}
 
+	// The key goes in as one path segment, written the way Gatus matches it (see
+	// gatusKeySegment), not with url.PathEscape, which would turn a key holding
+	// a sub-delimiter such as '(' or ';' into a path no endpoint answers to.
 	target := fmt.Sprintf("%s/api/v1/endpoints/%s/external?%s",
-		s.url, url.PathEscape(s.endpointKey), q.Encode())
+		s.url, gatusKeySegment(s.endpointKey), q.Encode())
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, target, nil)
 	if err != nil {

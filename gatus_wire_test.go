@@ -36,6 +36,11 @@ import (
 // checking test never regenerates anything: it compares what the sink sends
 // now against the committed file.
 //
+// Nine rows (the keys listed in gatus_wire_keys_test.go) were later edited by
+// hand to the literal target the key rule sends, taken from the recorded Gatus
+// vectors. The recorder is not to be run again, since the golden would then
+// agree with the sink by construction.
+//
 // The catcher here records r.RequestURI, the raw request target exactly as it
 // came off the wire. It does not use the parsed URL.Path the shared catcher in
 // test/integration records, because Path is the decoded form and would hide

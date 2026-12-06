@@ -1,5 +1,5 @@
 {
-  "note": "The settings Gatus sink's wire, recorded from the real sink before any change to it. request_uri is the raw request target as received, not a parsed path. error_text_by_status holds Error() of a failing report with the listener's host:port replaced by HOST.",
+  "note": "The settings Gatus sink's wire, recorded from the real sink before any change to it. Nine rows (k005, k018, k020, k025, k026, k027, k028, k061, k062) were then edited by hand to the literal request target the key rule sends, taken from the recorded Gatus vectors, and were never re-recorded. request_uri is the raw request target as received, not a parsed path. error_text_by_status holds Error() of a failing report with the listener's host:port replaced by HOST.",
   "commit": "118261a",
   "go_image": "golang:1.25.14",
   "token_secret_value": "gatus-tok",
@@ -93,14 +93,14 @@
       "key": "k005_db-(primary)",
       "failure": {
         "method": "POST",
-        "request_uri": "/api/v1/endpoints/k005_db-%28primary%29/external?duration=250ms&error=exit+code+1&success=false",
+        "request_uri": "/api/v1/endpoints/k005_db-(primary)/external?duration=250ms&error=exit+code+1&success=false",
         "authorization": "Bearer gatus-tok",
         "content_type_present": false,
         "body": ""
       },
       "success": {
         "method": "POST",
-        "request_uri": "/api/v1/endpoints/k005_db-%28primary%29/external?duration=0s&success=true",
+        "request_uri": "/api/v1/endpoints/k005_db-(primary)/external?duration=0s&success=true",
         "authorization": null,
         "content_type_present": false,
         "body": ""
@@ -314,14 +314,14 @@
       "key": "k018_a;b",
       "failure": {
         "method": "POST",
-        "request_uri": "/api/v1/endpoints/k018_a%3Bb/external?duration=250ms&error=exit+code+1&success=false",
+        "request_uri": "/api/v1/endpoints/k018_a;b/external?duration=250ms&error=exit+code+1&success=false",
         "authorization": "Bearer gatus-tok",
         "content_type_present": false,
         "body": ""
       },
       "success": {
         "method": "POST",
-        "request_uri": "/api/v1/endpoints/k018_a%3Bb/external?duration=0s&success=true",
+        "request_uri": "/api/v1/endpoints/k018_a;b/external?duration=0s&success=true",
         "authorization": null,
         "content_type_present": false,
         "body": ""
@@ -348,14 +348,14 @@
       "key": "k020_a!b",
       "failure": {
         "method": "POST",
-        "request_uri": "/api/v1/endpoints/k020_a%21b/external?duration=250ms&error=exit+code+1&success=false",
+        "request_uri": "/api/v1/endpoints/k020_a!b/external?duration=250ms&error=exit+code+1&success=false",
         "authorization": "Bearer gatus-tok",
         "content_type_present": false,
         "body": ""
       },
       "success": {
         "method": "POST",
-        "request_uri": "/api/v1/endpoints/k020_a%21b/external?duration=0s&success=true",
+        "request_uri": "/api/v1/endpoints/k020_a!b/external?duration=0s&success=true",
         "authorization": null,
         "content_type_present": false,
         "body": ""
@@ -399,14 +399,14 @@
       "key": "k025_a'b",
       "failure": {
         "method": "POST",
-        "request_uri": "/api/v1/endpoints/k025_a%27b/external?duration=250ms&error=exit+code+1&success=false",
+        "request_uri": "/api/v1/endpoints/k025_a'b/external?duration=250ms&error=exit+code+1&success=false",
         "authorization": "Bearer gatus-tok",
         "content_type_present": false,
         "body": ""
       },
       "success": {
         "method": "POST",
-        "request_uri": "/api/v1/endpoints/k025_a%27b/external?duration=0s&success=true",
+        "request_uri": "/api/v1/endpoints/k025_a'b/external?duration=0s&success=true",
         "authorization": null,
         "content_type_present": false,
         "body": ""
@@ -416,14 +416,14 @@
       "key": "k026_a(b",
       "failure": {
         "method": "POST",
-        "request_uri": "/api/v1/endpoints/k026_a%28b/external?duration=250ms&error=exit+code+1&success=false",
+        "request_uri": "/api/v1/endpoints/k026_a(b/external?duration=250ms&error=exit+code+1&success=false",
         "authorization": "Bearer gatus-tok",
         "content_type_present": false,
         "body": ""
       },
       "success": {
         "method": "POST",
-        "request_uri": "/api/v1/endpoints/k026_a%28b/external?duration=0s&success=true",
+        "request_uri": "/api/v1/endpoints/k026_a(b/external?duration=0s&success=true",
         "authorization": null,
         "content_type_present": false,
         "body": ""
@@ -433,14 +433,14 @@
       "key": "k027_a)b",
       "failure": {
         "method": "POST",
-        "request_uri": "/api/v1/endpoints/k027_a%29b/external?duration=250ms&error=exit+code+1&success=false",
+        "request_uri": "/api/v1/endpoints/k027_a)b/external?duration=250ms&error=exit+code+1&success=false",
         "authorization": "Bearer gatus-tok",
         "content_type_present": false,
         "body": ""
       },
       "success": {
         "method": "POST",
-        "request_uri": "/api/v1/endpoints/k027_a%29b/external?duration=0s&success=true",
+        "request_uri": "/api/v1/endpoints/k027_a)b/external?duration=0s&success=true",
         "authorization": null,
         "content_type_present": false,
         "body": ""
@@ -450,14 +450,14 @@
       "key": "k028_a*b",
       "failure": {
         "method": "POST",
-        "request_uri": "/api/v1/endpoints/k028_a%2Ab/external?duration=250ms&error=exit+code+1&success=false",
+        "request_uri": "/api/v1/endpoints/k028_a*b/external?duration=250ms&error=exit+code+1&success=false",
         "authorization": "Bearer gatus-tok",
         "content_type_present": false,
         "body": ""
       },
       "success": {
         "method": "POST",
-        "request_uri": "/api/v1/endpoints/k028_a%2Ab/external?duration=0s&success=true",
+        "request_uri": "/api/v1/endpoints/k028_a*b/external?duration=0s&success=true",
         "authorization": null,
         "content_type_present": false,
         "body": ""
@@ -909,14 +909,14 @@
       "key": "k061_a%41b",
       "failure": {
         "method": "POST",
-        "request_uri": "/api/v1/endpoints/k061_a%2541b/external?duration=250ms&error=exit+code+1&success=false",
+        "request_uri": "/api/v1/endpoints/k061_aAb/external?duration=250ms&error=exit+code+1&success=false",
         "authorization": "Bearer gatus-tok",
         "content_type_present": false,
         "body": ""
       },
       "success": {
         "method": "POST",
-        "request_uri": "/api/v1/endpoints/k061_a%2541b/external?duration=0s&success=true",
+        "request_uri": "/api/v1/endpoints/k061_aAb/external?duration=0s&success=true",
         "authorization": null,
         "content_type_present": false,
         "body": ""
@@ -926,14 +926,14 @@
       "key": "k062_a%2fb",
       "failure": {
         "method": "POST",
-        "request_uri": "/api/v1/endpoints/k062_a%252fb/external?duration=250ms&error=exit+code+1&success=false",
+        "request_uri": "/api/v1/endpoints/k062_a%2Fb/external?duration=250ms&error=exit+code+1&success=false",
         "authorization": "Bearer gatus-tok",
         "content_type_present": false,
         "body": ""
       },
       "success": {
         "method": "POST",
-        "request_uri": "/api/v1/endpoints/k062_a%252fb/external?duration=0s&success=true",
+        "request_uri": "/api/v1/endpoints/k062_a%2Fb/external?duration=0s&success=true",
         "authorization": null,
         "content_type_present": false,
         "body": ""
