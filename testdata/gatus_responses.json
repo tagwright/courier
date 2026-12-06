@@ -1,0 +1,12 @@
+{
+ "note": "Failure answers of Gatus v5.36.0's external-endpoint push route (api/external_endpoint.go at tag v5.36.0), each served to Push by a local listener. Push must return an *HTTPStatusError with this status and this body. The 400 duration text and the 500 text carry the error text of time.ParseDuration and of the store, which vary, so those two bodies are representative.",
+ "answers": [
+  {"name": "missing or invalid success", "status": 400, "body": "missing or invalid success query parameter"},
+  {"name": "invalid Authorization header", "status": 401, "body": "invalid Authorization header"},
+  {"name": "empty bearer token", "status": 401, "body": "bearer token must not be empty"},
+  {"name": "unknown key", "status": 404, "body": "not found"},
+  {"name": "wrong token", "status": 401, "body": "invalid token"},
+  {"name": "invalid duration", "status": 400, "body": "invalid duration: time: invalid duration \"1.5q\""},
+  {"name": "store error", "status": 500, "body": "failed to store the result"}
+ ]
+}

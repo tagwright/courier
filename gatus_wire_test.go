@@ -15,7 +15,6 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"os"
-	"reflect"
 	"strconv"
 	"strings"
 	"sync"
@@ -236,12 +235,12 @@ func TestGatusSettingsWireGolden(t *testing.T) {
 		}
 
 		gotFail := captureOne(t, c.Key, true, wireFailure)
-		if !reflect.DeepEqual(gotFail, c.Failure) {
-			t.Errorf("key %q failure report on the wire:\n got  %s\n want %s", c.Key, mustJSON(gotFail), mustJSON(c.Failure))
+		if d := diffWireRequest(gotFail, c.Failure); len(d) != 0 {
+			t.Errorf("key %q failure report on the wire, differs in %v:\n got  %s\n want %s", c.Key, d, mustJSON(gotFail), mustJSON(c.Failure))
 		}
 		gotOK := captureOne(t, c.Key, false, wireSuccess)
-		if !reflect.DeepEqual(gotOK, c.Success) {
-			t.Errorf("key %q success report on the wire:\n got  %s\n want %s", c.Key, mustJSON(gotOK), mustJSON(c.Success))
+		if d := diffWireRequest(gotOK, c.Success); len(d) != 0 {
+			t.Errorf("key %q success report on the wire, differs in %v:\n got  %s\n want %s", c.Key, d, mustJSON(gotOK), mustJSON(c.Success))
 		}
 	}
 
