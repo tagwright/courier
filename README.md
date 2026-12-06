@@ -100,6 +100,8 @@ not defend against, see [docs/SECURITY.md](docs/SECURITY.md).
   URL the way the push does. A key holding any of `! ' ( ) * , ;`, or a valid
   `%XX`, now goes out differently: the old form wrote `url.PathEscape`'s
   `%21` and the like for those bytes, and the new one leaves them as they are.
+  A valid `%XX` was escaped to `%25XX` before and is not now, unless the same
+  key also holds a `%` that starts no valid escape.
   Of the 77 recorded keys nine change their request target, and eight of them
   reached no endpoint before (Gatus answered 404) and now do. A key that
   reached its endpoint before is reached the same way now, unless the
