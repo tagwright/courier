@@ -13,16 +13,16 @@ server, the harness runs that server in a throwaway container, sends a
 through the server's own API. This proves an end-to-end round trip: courier's
 request was accepted, parsed, and stored the way the receiving service expects.
 
-**Tier 2, request-shape-verified.** The remaining channels either reach a hosted,
-account-gated API (the Discord, Slack, and Mattermost webhooks, or the Telegram,
-Pushover, and Matrix bot accounts) or exist purely to talk to a specific external
-product (a generic webhook receiver). This harness has no real account
-or instance for any of
-these, so it cannot prove a human would ever see the message. Instead it points
-each backend at an in-process HTTP catcher the test binary itself runs (see
-`catcher` in `test/integration/harness_test.go`) and asserts the outbound request
-courier builds is correct: method, path, headers, and the JSON or form body,
-including the webhook backend's HMAC `X-Beacon-Signature`.
+**Tier 2, request-shape-verified.** The remaining channels reach a service this
+harness does not run: a hosted, account-gated API (the Discord, Slack, Telegram
+and Pushover accounts), or a server that a harness scenario could run but does
+not yet (Mattermost, and a Matrix homeserver). The generic `webhook` and `http`
+channels are a different case and are covered below. For the others the harness
+has no real account or instance, so it cannot prove a human would ever see the
+message. Instead it points each backend at an in-process HTTP catcher the test
+binary itself runs (see `catcher` in `test/integration/harness_test.go`) and
+asserts the outbound request courier builds is correct: method, path, headers,
+and the JSON or form body.
 
 **Be clear about what tier 2 does not prove.** A request that is shaped exactly
 right can still be rejected by the real service for reasons this harness cannot
@@ -34,9 +34,9 @@ for an automated, self-cleaning harness.
 
 ## Coverage matrix
 
-The label column is the honest one: `proven`, `compile-only` or `untested`. A
-`proven` row says what it was proven against, and the "Proven against" column
-says how far that goes.
+The label column is the honest one. A `proven` row says what it was proven
+against, and the "Proven against" column says how far that goes. A row labelled
+"proven for the request shape" has not been shown to deliver.
 
 | Channel      | Tier                     | Label | Proven against                              |
 |--------------|--------------------------|-------|----------------------------------------------|
@@ -45,19 +45,28 @@ says how far that goes.
 | smtp         | Delivery-proven          | proven | `axllent/mailpit`, read back via its HTTP API |
 | discord      | Request-shape-verified   | proven for the request shape, delivery untested | in-process HTTP catcher |
 | slack        | Request-shape-verified   | proven for the request shape, delivery untested | in-process HTTP catcher |
-| mattermost   | Request-shape-verified   | proven for the request shape, delivery untested | in-process HTTP catcher |
-| webhook      | Request-shape-verified   | proven for the request shape, delivery untested | in-process HTTP catcher (body + HMAC signature) |
+| mattermost   | Request-shape-verified   | proven for the request shape; delivery reachable by a harness scenario, leg owed | in-process HTTP catcher |
+| webhook      | Receiver-checked         | proven | an in-process receiver that checks the body and the HMAC `X-Beacon-Signature`, by `TestWebhookRequestShape` in `test/integration/shape_test.go`. The receiver is the thing the channel posts to, so delivery is shown. |
+| http         | Receiver-checked         | proven | an in-process receiver that checks the exact rendered body bytes and the headers, by `TestHTTPBackendBodyRender` in `httppost_test.go`. The receiver is the thing the channel posts to, so delivery is shown. |
 | telegram     | Request-shape-verified   | proven for the request shape, delivery untested | in-process HTTP catcher (via `api_base` override, see below) |
 | pushover     | Request-shape-verified   | proven for the request shape, delivery untested | in-process HTTP catcher (via `endpoint` override, see below) |
-| matrix       | Request-shape-verified   | proven for the request shape, delivery untested | in-process HTTP catcher |
+| matrix       | Request-shape-verified   | proven for the request shape; delivery reachable by a harness scenario, leg owed | in-process HTTP catcher |
 | gatus (telemetry sink) | Proven against captured answers | proven | the request against a golden of the sink's wire, and the status for all 77 recorded keys against answers captured once from Gatus v5.36.0 (see below). No standing live leg. |
 | gatus push (`GatusPusher`) | Proven against captured answers | proven | hermetic tests against a local listener, the 77 recorded key vectors, and the same one-off capture of Gatus v5.36.0, read back through its API. No standing live leg. |
 
-For the seven request-shape rows, "delivery untested" means no harness scenario
-can reach it: each needs a real, credentialed account at a hosted service, which
-an automated, self-cleaning harness does not have. It is not an operator-run
-scenario either, since none is scheduled, so `operator_run` in
-`test/integration/LAST-RUN` stays `none`.
+Three groups sit under the matrix.
+
+- `webhook` and `http` are delivery-proven against a receiver the test runs,
+  because the receiver is the destination.
+- Mattermost and Matrix could be taken to delivery by a harness scenario, a
+  self-hosted Mattermost or a Synapse or Conduit homeserver run in a throwaway
+  container. That leg is not written yet.
+- Discord, Slack, Telegram and Pushover are hosted services: delivery needs a
+  real account there, which an automated, self-cleaning harness does not have,
+  so they stay "proven for the request shape, delivery untested".
+
+None of these is an operator-run scenario, since none is scheduled, so
+`operator_run` in `test/integration/LAST-RUN` stays `none`.
 
 The built-in `log` backend is not covered here: it writes to a local `io.Writer` or
 `slog.Logger` and never leaves the process, so there is no external delivery to
@@ -73,7 +82,7 @@ Every path courier's tests reach, and how honestly each is covered.
 - `gatusKeySegment`, the Gatus key encoder: proven by `TestGatusKeySegmentEveryByte`,
   `TestGatusKeySegmentPairs`, `TestGatusKeySegmentPercentRules` and
   `TestGatusKeySegmentVectors`, over every byte, every two-byte rune, every
-  ordered pair from a sample of 32 classes, and the 77 vectors recorded from
+  ordered pair from a sample of 35 classes, and the 77 vectors recorded from
   Gatus v5.36.0 (`testdata/gatus_keys_v5.36.0.json`).
 - The push's query builder: proven by `TestGatusPushQueryInvariants`, which
   parses every success, error and duration combination back through
@@ -98,13 +107,17 @@ response.
   and `TestGatusPushConcurrent`, which runs under `-race`.
 - Transport errors on the HTTP channels: proven by `TestTransportErrorOmitsSecretURL`
   (one subtest each for telegram, `http`, `webhook`, discord, slack and
-  mattermost), `TestTransportErrorKeepsCause` and `TestGatusSinkTransportText`.
+  mattermost, plus a context-deadline cause and a redirect to a dead port, each
+  asserting the host is present and the secret absent), `TestTransportErrorKeepsCause`
+  and `TestGatusSinkTransportText`. They build each channel through `courier.New`.
 - Fan-out and fail-closed registry: proven by `TestNotifyFansOutToAllChannels`,
   `TestNotifyOneChannelFailingStillAttemptsOthers`, `TestReportOneSinkFailingStillAttemptsOthers`,
   `TestNewUnknownBackendTypeFailsClosed` and `TestNewUnknownSinkTypeFailsClosed`.
 
-**Level 3, the guards.** See "The guards" below. Every guard is proven, each with
-a committed negative fixture that `test/enforce/run-all.sh` runs on every CI.
+**Level 3, the guards.** See "The guards" below. Each guard that lists a committed
+negative fixture is proven by `test/enforce/run-all.sh`, which runs that fixture
+on every CI. The codename guard has no fixture in this repo, and its proof is
+described under that heading.
 
 **Cross-language golden vectors and a tamper matrix.** courier builds requests
 rather than verifying them, so these stand in for a live harness.
@@ -116,9 +129,10 @@ rather than verifying them, so these stand in for a live harness.
 - The tamper matrix: proven by `TestGatusWireTamperMatrix`. Each row changes one
   element of a known-good captured push and asserts the comparator names it, so
   no golden comparison can pass vacuously.
-- The recorder, `gatus_wire_record_test.go`: compile-only. It sits behind the
-  `record_wire_golden` build tag, was run once on the tree it records, and is
-  never run in CI, because run later it would record the changed sink and agree
+- The recorder, `gatus_wire_record_test.go`: excluded from the default build.
+  It sits behind the `record_wire_golden` build tag, so no CI build compiles or
+  runs it. It was run once on the tree it records to produce the golden, and is
+  never re-run, because run later it would record the changed sink and agree
   with itself.
 
 **The one-off Gatus capture.** Proven by the hermetic tests that carry it forward:
@@ -129,9 +143,9 @@ is not re-run by CI. See the next section.
 **Operator-run paths.** None. `test/integration/LAST-RUN` records
 `operator_run: none`, and `test/enforce/check-last-run.sh` checks its shape.
 
-**Untested.** Delivery to the hosted services in the seven request-shape rows
-above (needs a real account, not reachable by a harness scenario). A timeout cause
-and a redirect-error text inside a transport error. Gatus versions other than
+**Untested.** Delivery to Discord, Slack, Telegram and Pushover (needs a real
+account at a hosted service). Delivery to Mattermost and Matrix (a harness
+scenario could reach it, and none is written). Gatus versions other than
 v5.36.0. None of these is tracked as an operator-run scenario.
 
 ## The Gatus capture

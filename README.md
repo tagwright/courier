@@ -86,19 +86,29 @@ not defend against, see [docs/SECURITY.md](docs/SECURITY.md).
   returns the status and body of a 2xx answer or an `*HTTPStatusError` for any
   other. The API is additive. Nothing exported was removed or changed.
 - Since v0.3.0, `main` gained the delivery harness as a CI gate, the
-  enforceability checks and their docs (`docs/CHANNELS.md`,
-  `docs/SECURITY.md`, `docs/TESTING.md`), and `go-mail` v0.8.1 with
-  `golang.org/x/crypto` v0.55.0 and `golang.org/x/text` v0.41.0.
-- CI and the release checks run on Go 1.26.11. The module still declares
-  `go 1.25.0`, so a program that builds on Go 1.25 can still use courier.
+  enforceability checks under `test/enforce/`, two new docs (`docs/CHANNELS.md`
+  and `docs/SECURITY.md`), a much larger `docs/TESTING.md` (it existed at
+  v0.3.0), and `go-mail` v0.8.1 with `golang.org/x/crypto` v0.55.0 and
+  `golang.org/x/text` v0.41.0.
+- v0.4.0 needs Go 1.25 or newer to build. v0.3.0 declared `go 1.23`. The line
+  rose to `go 1.25.0` when the dependencies moved to the patched versions that
+  clear their advisories, because `golang.org/x/crypto` v0.55.0 and
+  `golang.org/x/text` v0.41.0 declare `go 1.25.0` themselves. CI and the release checks run on
+  Go 1.26.11, and the `toolchain` line names it, which binds only courier's own
+  builds.
 - Behavior change: the settings `gatus` sink now builds the key segment of its
-  URL the way the push does. Nine key shapes change their request target, and
-  eight of them reached no endpoint before (Gatus answered 404) and now do.
-  Every key that reached its endpoint before goes out byte for byte as it did.
+  URL the way the push does. A key holding any of `! ' ( ) * , ;`, or a valid
+  `%XX`, now goes out differently: the old form wrote `url.PathEscape`'s
+  `%21` and the like for those bytes, and the new one leaves them as they are.
+  Of the 77 recorded keys nine change their request target, and eight of them
+  reached no endpoint before (Gatus answered 404) and now do. A key that
+  reached its endpoint before is reached the same way now, unless the
+  endpoint's Gatus name itself holds a literal percent-encoding such as `%28`.
 - Behavior change: a transport error (a refused connection, a timeout) no
   longer carries the request URL, for every channel that sends one. It reads
-  `request to <host>: <cause>`, and `errors.Is` still sees a context error
-  through it. The settings `gatus` sink's transport error reads the same. The
+  `request to <host>: <cause>`. The error no longer wraps a `*url.Error`, so
+  `errors.As(err, &urlErr)` is now false, while `errors.Is` for a context
+  error still holds. The settings `gatus` sink's transport error reads the same. The
   push's own transport error keeps the URL, which holds no secret.
 
 ## License
