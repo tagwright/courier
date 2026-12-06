@@ -12,11 +12,11 @@ delivery harness (`test/integration/run.sh`) needs a Docker daemon to stand up
 throwaway servers but no privilege, so it too runs on the hosted leg, not the
 self-hosted runner (see `docs/TESTING.md`).
 
-Run them all locally the same way CI does, inside the repo's `golang:1.25`
+Run them all locally the same way CI does, inside the repo's `golang:1.26.11`
 container (there is no host Go):
 
     docker run --rm -v "$PWD":/w -v courier-gomodcache:/go/pkg/mod -w /w \
-      -e GOPRIVATE=github.com/tagwright/* -e GOFLAGS=-buildvcs=false golang:1.25 \
+      -e GOPRIVATE=github.com/tagwright/* -e GOFLAGS=-buildvcs=false golang:1.26.11 \
       sh -c 'test/enforce/run-all.sh'
 
 ## courier is a library
@@ -99,6 +99,27 @@ is `none` (every delivery scenario drives a throwaway self-hostable server, so
 nothing needs a real external account), so there is nothing that can go stale,
 but the gate stays in place for the day a real external-service scenario is
 added.
+
+### `check-no-replace.sh` — the no-replace guard
+
+A pushed `go.mod` carries no `replace` directive, one-line or block form. A
+replace points a consumer's build at a path that exists on one machine only, and
+a module other modules require has to resolve from its own tag. The check fails
+closed: an empty file, a file with no `module` line, or a scan that finds no
+`go.mod` is an error, never a pass. Its committed negative fixture is
+`testdata/replace/go.mod`.
+
+### `check-spdx.sh` — the SPDX guard
+
+Every `*.go` and `*.sh` file outside `testdata/` carries
+`SPDX-License-Identifier: GPL-3.0-or-later` in its first five lines. Any other
+identifier is refused, and a scan that sees no file at all is an error. Its
+committed negative fixtures are `testdata/spdx/missing.go`, `late.go` (header
+past line five) and `wrongid.go` (another identifier). This guard covers the
+header only.
+
+`run-all.sh` runs both guards on the tree, which must pass, and on each fixture
+through `expect_red`, which must exit exactly 1 and name the fixture.
 
 ## The committed data files
 
