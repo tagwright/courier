@@ -31,6 +31,9 @@ What it is: what Gatus answered to courier, and what it stored.
   60d7822. Answers: 51 of 200 and 26 of 404, each the vector's status.
 - readback: pushes to endpoints of their own, each read back through
   GET /api/v1/endpoints/<key>/statuses, plus the 401 and 404 answers.
+  The names "b5" and "b5_duration_form" in the file stand for autogatus's
+  Python pusher: that exchange is the 1500ms duration form it writes, kept
+  under its capture-time name.
 Each exchange holds the request as courier sent it (method, the raw request
 target from the request line, Authorization, Content-Type presence, body) and
 Gatus's status and body.

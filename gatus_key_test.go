@@ -217,9 +217,9 @@ func loadKeyVectors(t *testing.T) []keyVector {
 	return f.Vectors
 }
 
-// TestGatusKeySegmentVectors checks the rule against the segment b5's pusher
-// sent for each of the 77 keys. k017 is the one exception: requests left the
-// "?" raw, which split the URL, and the rule encodes it.
+// TestGatusKeySegmentVectors checks the rule against the segment autogatus's
+// Python pusher sent for each of the 77 keys. k017 is the one exception:
+// requests left the "?" raw, which split the URL, and the rule encodes it.
 func TestGatusKeySegmentVectors(t *testing.T) {
 	const k017Key, k017Segment = "k017_a?b", "k017_a%3Fb"
 	seen017 := false

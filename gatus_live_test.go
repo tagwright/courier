@@ -402,7 +402,7 @@ func liveField(t *testing.T, name string, res map[string]json.RawMessage, field 
 
 // TestGatusLiveReadBack checks what Gatus stored, read back through its API,
 // for a failure with a duration, for a success that carried an error, and for
-// the duration form autogatus's Python pusher (b5) writes, and the 401 and 404
+// the duration form autogatus's Python pusher writes, and the 401 and 404
 // bodies.
 func TestGatusLiveReadBack(t *testing.T) {
 	c := loadLiveCapture(t)
@@ -451,18 +451,18 @@ func TestGatusLiveReadBack(t *testing.T) {
 	liveField(t, okErr.Name, res, "errors", nil)
 	liveField(t, okErr.Name, res, "duration", 0)
 
-	// b5 wrote 1500ms, courier writes 1.5s, and Gatus stored the same value.
-	b5 := byName["b5_duration_form"]
-	const b5Target = "/api/v1/endpoints/rb_b5/external?success=true&duration=1500ms"
-	if b5.Exchange.Request.RequestURI != b5Target || b5.Exchange.Status != http.StatusOK {
-		t.Errorf("b5 form sent %q and got %d, want %q and 200", b5.Exchange.Request.RequestURI, b5.Exchange.Status, b5Target)
+	// The Python pusher wrote 1500ms, courier writes 1.5s, and Gatus stored the same value.
+	pyForm := byName["b5_duration_form"]
+	const pyTarget = "/api/v1/endpoints/rb_b5/external?success=true&duration=1500ms"
+	if pyForm.Exchange.Request.RequestURI != pyTarget || pyForm.Exchange.Status != http.StatusOK {
+		t.Errorf("Python pusher form sent %q and got %d, want %q and 200", pyForm.Exchange.Request.RequestURI, pyForm.Exchange.Status, pyTarget)
 	}
 	if !strings.HasSuffix(fail.Exchange.Request.RequestURI, "&duration=1.5s") {
 		t.Errorf("courier's failure push sent %q, want duration=1.5s", fail.Exchange.Request.RequestURI)
 	}
-	res = liveOneResult(t, b5)
-	liveField(t, b5.Name, res, "success", true)
-	liveField(t, b5.Name, res, "duration", 1500000000)
+	res = liveOneResult(t, pyForm)
+	liveField(t, pyForm.Name, res, "success", true)
+	liveField(t, pyForm.Name, res, "duration", 1500000000)
 
 	for name, want := range map[string]struct {
 		status int
