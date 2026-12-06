@@ -1,0 +1,3071 @@
+{
+ "note": "Recorded once, live, from Gatus v5.36.0 at the pinned digest, by a throwaway driver that is not committed. The tests read it and never re-record it. testdata/PROVENANCE.txt says how it was made and how to make it again.",
+ "gatus_image": "ghcr.io/twin/gatus@sha256:c5f210d095fa78e6efaa20ffeb14803f2ba4f10615e16a6d12087697149617f0",
+ "gatus_image_id": "sha256:d22329045db2029aa4d150b444893d8ecf4e5ed05ea1766cf41b800240949926",
+ "engine_image": "docker:29.10.1-dind@sha256:788c403e819858c41171119a6fa32ac79431d3ea5b50596a9712a5a7db5a1679",
+ "go_image": "golang:1.26.11@sha256:dd1390438221f8eeb6ac8d2c298a22a55a7212a09d2e66bee100f6103e036d62",
+ "captured_at": "2026-12-06T16:48:26Z",
+ "vectors_sha256": "f8bb3ba5047f15d7fcb305cf0ebb94dac53810b0190b662ff3fc5490367adfc5",
+ "token": "tok",
+ "statuses_list": [
+  "a-b_g001",
+  "a-b_g006",
+  "a:b_g005",
+  "base_base",
+  "i_g004",
+  "k000_web",
+  "k001_myapp",
+  "k002_a--b",
+  "k003_a--b",
+  "k004_redis:6379",
+  "k005_db-(primary)",
+  "k006_café",
+  "k007_istanbul",
+  "k008_x-y",
+  "k009_a-b",
+  "k010_a-b",
+  "k011_a-b",
+  "k012_a-b",
+  "k013_lead",
+  "k014_trail",
+  "k015_a\tb",
+  "k016_100%",
+  "k017_a?b",
+  "k018_a;b",
+  "k019_a=b",
+  "k020_a!b",
+  "k022_a$b",
+  "k023_a%b",
+  "k025_a'b",
+  "k026_a(b",
+  "k027_a)b",
+  "k028_a*b",
+  "k031_a-b",
+  "k032_a-b",
+  "k033_a-b",
+  "k034_a:b",
+  "k036_a<b",
+  "k038_a>b",
+  "k040_a@b",
+  "k041_a[b",
+  "k042_a]b",
+  "k043_a^b",
+  "k044_a-b",
+  "k045_a`b",
+  "k046_a{b",
+  "k047_a|b",
+  "k048_a}b",
+  "k049_a~b",
+  "k050_abcdefghijklmnopqrstuvwxyz",
+  "k051_abcdefghijklmnopqrstuvwxyz",
+  "k052_0123456789",
+  "k054_a--b",
+  "k055_-lead-",
+  "k056_a--b",
+  "k057_a--b",
+  "k058_both",
+  "k059_lead-tab",
+  "k060_a\nb",
+  "k061_a%41b",
+  "k062_a%2fb",
+  "k063_costs-$5",
+  "k064_leak-${secretx}",
+  "k065_οδοσ",
+  "k066_σ",
+  "k067_straße",
+  "k068_ǆungla",
+  "k069_nbsp",
+  "k070_nel",
+  "k071_ideo",
+  "k072_em",
+  "k073_\u001csep\u001f",
+  "k074_zero​width",
+  "k075_﻿bom",
+  "k076_日本",
+  "k077_emoji-😀",
+  "my-stack_g000",
+  "pad_g003",
+  "x-y_g002"
+ ],
+ "sink_before": {
+  "commit": "118261ab0042518b8814872597f313ec222fd7ec",
+  "health": {
+   "ok": true,
+   "duration_ns": 250000000
+  },
+  "exchanges": [
+   {
+    "key": "k000_web",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k000_web/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k001_myapp",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k001_myapp/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k002_a--b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k002_a--b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k003_a--b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k003_a--b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k004_redis:6379",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k004_redis:6379/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k005_db-(primary)",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k005_db-%28primary%29/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k006_café",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k006_caf%C3%A9/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k007_istanbul",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k007_istanbul/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k008_x-y",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k008_x-y/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k009_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k009_a-b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k010_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k010_a-b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k011_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k011_a-b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k012_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k012_a-b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k013_lead",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k013_lead/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k014_trail",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k014_trail/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k015_a\tb",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k015_a%09b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k016_100%",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k016_100%25/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k017_a?b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k017_a%3Fb/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k018_a;b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k018_a%3Bb/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k019_a=b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k019_a=b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k020_a!b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k020_a%21b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k022_a$b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k022_a$b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k023_a%b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k023_a%25b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k025_a'b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k025_a%27b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k026_a(b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k026_a%28b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k027_a)b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k027_a%29b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k028_a*b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k028_a%2Ab/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k031_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k031_a-b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k032_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k032_a-b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k033_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k033_a-b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k034_a:b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k034_a:b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k036_a<b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k036_a%3Cb/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k038_a>b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k038_a%3Eb/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k040_a@b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k040_a@b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k041_a[b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k041_a%5Bb/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k042_a]b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k042_a%5Db/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k043_a^b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k043_a%5Eb/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k044_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k044_a-b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k045_a`b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k045_a%60b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k046_a{b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k046_a%7Bb/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k047_a|b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k047_a%7Cb/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k048_a}b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k048_a%7Db/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k049_a~b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k049_a~b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k050_abcdefghijklmnopqrstuvwxyz",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k050_abcdefghijklmnopqrstuvwxyz/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k051_abcdefghijklmnopqrstuvwxyz",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k051_abcdefghijklmnopqrstuvwxyz/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k052_0123456789",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k052_0123456789/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k054_a--b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k054_a--b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k055_-lead-",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k055_-lead-/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k056_a--b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k056_a--b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k057_a--b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k057_a--b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k058_both",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k058_both/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k059_lead-tab",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k059_lead-tab/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k060_a\nb",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k060_a%0Ab/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k061_a%41b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k061_a%2541b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k062_a%2fb",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k062_a%252fb/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k063_costs-$5",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k063_costs-$5/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k064_leak-${secretx}",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k064_leak-$%7Bsecretx%7D/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k065_οδοσ",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k065_%CE%BF%CE%B4%CE%BF%CF%83/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k066_σ",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k066_%CF%83/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k067_straße",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k067_stra%C3%9Fe/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k068_ǆungla",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k068_%C7%86ungla/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k069_nbsp",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k069_nbsp/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k070_nel",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k070_nel/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k071_ideo",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k071_ideo/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k072_em",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k072_em/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k073_\u001csep\u001f",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k073_%1Csep%1F/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k074_zero​width",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k074_zero%E2%80%8Bwidth/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k075_﻿bom",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k075_%EF%BB%BFbom/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k076_日本",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k076_%E6%97%A5%E6%9C%AC/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k077_emoji-😀",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k077_emoji-%F0%9F%98%80/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "my-stack_g000",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/my-stack_g000/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "a-b_g001",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/a-b_g001/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "x-y_g002",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/x-y_g002/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "pad_g003",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/pad_g003/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "i_g004",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/i_g004/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "a:b_g005",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/a:b_g005/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "a-b_g006",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/a-b_g006/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   }
+  ]
+ },
+ "sink_after": {
+  "commit": "60d7822fe047f01ed8c6fd69866eb27f7d6d5c9d",
+  "health": {
+   "ok": true,
+   "duration_ns": 250000000
+  },
+  "exchanges": [
+   {
+    "key": "k000_web",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k000_web/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k001_myapp",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k001_myapp/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k002_a--b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k002_a--b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k003_a--b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k003_a--b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k004_redis:6379",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k004_redis:6379/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k005_db-(primary)",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k005_db-(primary)/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k006_café",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k006_caf%C3%A9/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k007_istanbul",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k007_istanbul/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k008_x-y",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k008_x-y/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k009_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k009_a-b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k010_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k010_a-b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k011_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k011_a-b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k012_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k012_a-b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k013_lead",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k013_lead/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k014_trail",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k014_trail/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k015_a\tb",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k015_a%09b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k016_100%",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k016_100%25/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k017_a?b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k017_a%3Fb/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k018_a;b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k018_a;b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k019_a=b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k019_a=b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k020_a!b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k020_a!b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k022_a$b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k022_a$b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k023_a%b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k023_a%25b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k025_a'b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k025_a'b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k026_a(b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k026_a(b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k027_a)b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k027_a)b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k028_a*b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k028_a*b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k031_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k031_a-b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k032_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k032_a-b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k033_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k033_a-b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k034_a:b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k034_a:b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k036_a<b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k036_a%3Cb/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k038_a>b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k038_a%3Eb/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k040_a@b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k040_a@b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k041_a[b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k041_a%5Bb/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k042_a]b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k042_a%5Db/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k043_a^b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k043_a%5Eb/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k044_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k044_a-b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k045_a`b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k045_a%60b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k046_a{b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k046_a%7Bb/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k047_a|b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k047_a%7Cb/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k048_a}b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k048_a%7Db/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k049_a~b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k049_a~b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k050_abcdefghijklmnopqrstuvwxyz",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k050_abcdefghijklmnopqrstuvwxyz/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k051_abcdefghijklmnopqrstuvwxyz",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k051_abcdefghijklmnopqrstuvwxyz/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k052_0123456789",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k052_0123456789/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k054_a--b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k054_a--b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k055_-lead-",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k055_-lead-/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k056_a--b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k056_a--b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k057_a--b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k057_a--b/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k058_both",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k058_both/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k059_lead-tab",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k059_lead-tab/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k060_a\nb",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k060_a%0Ab/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k061_a%41b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k061_aAb/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k062_a%2fb",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k062_a%2Fb/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k063_costs-$5",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k063_costs-$5/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k064_leak-${secretx}",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k064_leak-$%7Bsecretx%7D/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k065_οδοσ",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k065_%CE%BF%CE%B4%CE%BF%CF%83/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k066_σ",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k066_%CF%83/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k067_straße",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k067_stra%C3%9Fe/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k068_ǆungla",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k068_%C7%86ungla/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k069_nbsp",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k069_nbsp/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k070_nel",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k070_nel/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k071_ideo",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k071_ideo/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k072_em",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k072_em/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k073_\u001csep\u001f",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k073_%1Csep%1F/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k074_zero​width",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k074_zero%E2%80%8Bwidth/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k075_﻿bom",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k075_%EF%BB%BFbom/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k076_日本",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k076_%E6%97%A5%E6%9C%AC/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k077_emoji-😀",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k077_emoji-%F0%9F%98%80/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "my-stack_g000",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/my-stack_g000/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "a-b_g001",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/a-b_g001/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "x-y_g002",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/x-y_g002/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "pad_g003",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/pad_g003/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "i_g004",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/i_g004/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "a:b_g005",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/a:b_g005/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "a-b_g006",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/a-b_g006/external?duration=250ms&success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   }
+  ]
+ },
+ "push": {
+  "commit": "60d7822fe047f01ed8c6fd69866eb27f7d6d5c9d",
+  "result": {
+   "success": true,
+   "error": "",
+   "duration_ns": 0,
+   "has_duration": false
+  },
+  "exchanges": [
+   {
+    "key": "k000_web",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k000_web/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k001_myapp",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k001_myapp/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k002_a--b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k002_a--b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k003_a--b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k003_a--b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k004_redis:6379",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k004_redis:6379/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k005_db-(primary)",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k005_db-(primary)/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k006_café",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k006_caf%C3%A9/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k007_istanbul",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k007_istanbul/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k008_x-y",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k008_x-y/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k009_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k009_a-b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k010_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k010_a-b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k011_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k011_a-b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k012_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k012_a-b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k013_lead",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k013_lead/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k014_trail",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k014_trail/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k015_a\tb",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k015_a%09b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k016_100%",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k016_100%25/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k017_a?b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k017_a%3Fb/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k018_a;b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k018_a;b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k019_a=b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k019_a=b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k020_a!b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k020_a!b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k022_a$b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k022_a$b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k023_a%b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k023_a%25b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k025_a'b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k025_a'b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k026_a(b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k026_a(b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k027_a)b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k027_a)b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k028_a*b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k028_a*b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k031_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k031_a-b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k032_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k032_a-b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k033_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k033_a-b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k034_a:b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k034_a:b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k036_a<b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k036_a%3Cb/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k038_a>b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k038_a%3Eb/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k040_a@b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k040_a@b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k041_a[b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k041_a%5Bb/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k042_a]b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k042_a%5Db/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k043_a^b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k043_a%5Eb/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k044_a-b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k044_a-b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k045_a`b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k045_a%60b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k046_a{b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k046_a%7Bb/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k047_a|b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k047_a%7Cb/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k048_a}b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k048_a%7Db/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k049_a~b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k049_a~b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k050_abcdefghijklmnopqrstuvwxyz",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k050_abcdefghijklmnopqrstuvwxyz/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k051_abcdefghijklmnopqrstuvwxyz",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k051_abcdefghijklmnopqrstuvwxyz/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k052_0123456789",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k052_0123456789/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k054_a--b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k054_a--b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k055_-lead-",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k055_-lead-/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k056_a--b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k056_a--b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k057_a--b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k057_a--b/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k058_both",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k058_both/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k059_lead-tab",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k059_lead-tab/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k060_a\nb",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k060_a%0Ab/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k061_a%41b",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k061_aAb/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k062_a%2fb",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k062_a%2Fb/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k063_costs-$5",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k063_costs-$5/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k064_leak-${secretx}",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k064_leak-$%7Bsecretx%7D/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k065_οδοσ",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k065_%CE%BF%CE%B4%CE%BF%CF%83/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k066_σ",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k066_%CF%83/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k067_straße",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k067_stra%C3%9Fe/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k068_ǆungla",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k068_%C7%86ungla/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k069_nbsp",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k069_nbsp/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k070_nel",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k070_nel/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k071_ideo",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k071_ideo/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k072_em",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k072_em/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "k073_\u001csep\u001f",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k073_%1Csep%1F/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k074_zero​width",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k074_zero%E2%80%8Bwidth/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k075_﻿bom",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k075_%EF%BB%BFbom/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k076_日本",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k076_%E6%97%A5%E6%9C%AC/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "k077_emoji-😀",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/k077_emoji-%F0%9F%98%80/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   },
+   {
+    "key": "my-stack_g000",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/my-stack_g000/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "a-b_g001",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/a-b_g001/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "x-y_g002",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/x-y_g002/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "pad_g003",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/pad_g003/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "i_g004",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/i_g004/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "a:b_g005",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/a:b_g005/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   {
+    "key": "a-b_g006",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/a-b_g006/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   }
+  ]
+ },
+ "readback": [
+  {
+   "name": "failure_with_error_and_duration",
+   "key": "rb_fail",
+   "token": "tok",
+   "result": {
+    "success": false,
+    "error": "boom",
+    "duration_ns": 1500000000,
+    "has_duration": true
+   },
+   "exchange": {
+    "key": "rb_fail",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/rb_fail/external?success=false&error=boom&duration=1.5s",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   "statuses": {
+    "name": "fail",
+    "group": "rb",
+    "key": "rb_fail",
+    "results": [
+     {
+      "duration": 1500000000,
+      "errors": [
+       "boom"
+      ],
+      "success": false,
+      "timestamp": "2026-12-06T16:48:37.353785071Z"
+     }
+    ],
+    "events": [
+     {
+      "type": "START",
+      "timestamp": "2026-12-06T16:48:37.353788347Z"
+     },
+     {
+      "type": "UNHEALTHY",
+      "timestamp": "2026-12-06T16:48:37.353785071Z"
+     }
+    ]
+   }
+  },
+  {
+   "name": "success_with_error_no_duration",
+   "key": "rb_okerr",
+   "token": "tok",
+   "result": {
+    "success": true,
+    "error": "ignored",
+    "duration_ns": 0,
+    "has_duration": false
+   },
+   "exchange": {
+    "key": "rb_okerr",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/rb_okerr/external?success=true&error=ignored",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   "statuses": {
+    "name": "okerr",
+    "group": "rb",
+    "key": "rb_okerr",
+    "results": [
+     {
+      "duration": 0,
+      "success": true,
+      "timestamp": "2026-12-06T16:48:37.354415101Z"
+     }
+    ],
+    "events": [
+     {
+      "type": "START",
+      "timestamp": "2026-12-06T16:48:37.354416934Z"
+     },
+     {
+      "type": "HEALTHY",
+      "timestamp": "2026-12-06T16:48:37.354415101Z"
+     }
+    ]
+   }
+  },
+  {
+   "name": "b5_duration_form",
+   "key": "rb_b5",
+   "token": "tok",
+   "exchange": {
+    "key": "rb_b5",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/rb_b5/external?success=true&duration=1500ms",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 200,
+    "body": ""
+   },
+   "statuses": {
+    "name": "b5",
+    "group": "rb",
+    "key": "rb_b5",
+    "results": [
+     {
+      "duration": 1500000000,
+      "success": true,
+      "timestamp": "2026-12-06T16:48:37.354932129Z"
+     }
+    ],
+    "events": [
+     {
+      "type": "START",
+      "timestamp": "2026-12-06T16:48:37.354934694Z"
+     },
+     {
+      "type": "HEALTHY",
+      "timestamp": "2026-12-06T16:48:37.354932129Z"
+     }
+    ]
+   }
+  },
+  {
+   "name": "wrong_token",
+   "key": "rb_tok",
+   "token": "wrong",
+   "result": {
+    "success": true,
+    "error": "",
+    "duration_ns": 0,
+    "has_duration": false
+   },
+   "exchange": {
+    "key": "rb_tok",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/rb_tok/external?success=true",
+     "authorization": "Bearer wrong",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 401,
+    "body": "invalid token"
+   }
+  },
+  {
+   "name": "unconfigured_key",
+   "key": "rb_nothere",
+   "token": "tok",
+   "result": {
+    "success": true,
+    "error": "",
+    "duration_ns": 0,
+    "has_duration": false
+   },
+   "exchange": {
+    "key": "rb_nothere",
+    "request": {
+     "method": "POST",
+     "request_uri": "/api/v1/endpoints/rb_nothere/external?success=true",
+     "authorization": "Bearer tok",
+     "content_type_present": false,
+     "body": ""
+    },
+    "status": 404,
+    "body": "not found"
+   }
+  }
+ ]
+}

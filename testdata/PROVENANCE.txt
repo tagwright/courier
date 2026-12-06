@@ -10,3 +10,69 @@ What it is: 77 endpoint keys, each pushed to Gatus v5.36.0
 (ghcr.io/twin/gatus@sha256:c5f210d095fa78e6efaa20ffeb14803f2ba4f10615e16a6d12087697149617f0)
 by autogatus's Python pusher (requests 2.34.2, urllib3 2.8.0), with the request
 target the pusher sent and the HTTP status Gatus answered.
+
+
+testdata/gatus_live_v5.36.0.json
+
+Source: a one-off live capture against Gatus v5.36.0, taken once (the time is
+captured_at in the file) by a throwaway driver that is not committed. The tests
+in gatus_live_test.go read it and never re-record it. Do not edit it.
+
+What it is: what Gatus answered to courier, and what it stored.
+- statuses_list: the keys GET /api/v1/endpoints/statuses listed before any
+  push, exactly the 77 vector keys and base_base.
+- sink_before: each of the 77 vector keys reported through courier.New and
+  Beacon.Report with the gatus settings sink, from a git archive of
+  118261ab0042518b8814872597f313ec222fd7ec (the sink on url.PathEscape).
+  Answers: 43 of 200 and 34 of 404.
+- sink_after: the same from 60d7822fe047f01ed8c6fd69866eb27f7d6d5c9d (the sink
+  on the key rule). Answers: 51 of 200 and 26 of 404.
+- push: each vector key through NewGatusPusher and Push with success=true, from
+  60d7822. Answers: 51 of 200 and 26 of 404, each the vector's status.
+- readback: pushes to endpoints of their own, each read back through
+  GET /api/v1/endpoints/<key>/statuses, plus the 401 and 404 answers.
+Each exchange holds the request as courier sent it (method, the raw request
+target from the request line, Authorization, Content-Type presence, body) and
+Gatus's status and body.
+
+How it was made, and how to make it again:
+- Engine: a throwaway privileged docker:29.10.1-dind@sha256:788c403e819858c41171119a6fa32ac79431d3ea5b50596a9712a5a7db5a1679,
+  dockerd on its own unix socket, its data on a throwaway volume, driven with
+  docker exec. No test reached any other engine.
+- Gatus: ghcr.io/twin/gatus@sha256:c5f210d095fa78e6efaa20ffeb14803f2ba4f10615e16a6d12087697149617f0,
+  pulled by that digest inside the engine. Its layers matched image
+  sha256:d22329045db2029aa4d150b444893d8ecf4e5ed05ea1766cf41b800240949926, the
+  image the key vectors were recorded on. It ran on an internal network under
+  the alias gatus, with GATUS_CONFIG_PATH=/cfg/config.yaml copied in by
+  docker cp.
+- Gatus config: storage type memory. Under endpoints, one plain endpoint
+  {"name": "base", "group": "base", "url": "http://127.0.0.1:1/",
+  "interval": "5m", "conditions": ["[STATUS] == 200"]}. Under
+  external-endpoints, each vector's group and name with "token": "tok" and
+  "heartbeat": {"interval": "10s"}, then four endpoints in group "rb" named
+  fail, okerr, b5 and tok, with "token": "tok" and no heartbeat, so no
+  heartbeat result lands on them. Each entry is one line of JSON in the YAML,
+  with every non-ASCII character written as a YAML \u or \U escape (YAML
+  refuses JSON's surrogate pairs) and every "$" doubled, since Gatus expands
+  environment variables in its config and reads "$$" as "$".
+- Go: golang:1.26.11@sha256:dd1390438221f8eeb6ac8d2c298a22a55a7212a09d2e66bee100f6103e036d62
+  inside the engine, GOTOOLCHAIN=local, CGO_ENABLED=0. Each commit's tree went
+  in as git archive piped into the engine, the driver's test files were added
+  beside it, and go test -c built the driver there.
+- Driver: a Go test package, external to courier, run as a compiled test
+  binary on the same internal network with GATUS_URL=http://gatus:8080. It
+  sends every push through a relay in the test process that passes the
+  request's bytes to Gatus and Gatus's answer back unchanged, and records the
+  exchange. It waits up to 90 seconds for the heartbeats to land, so every
+  vector key is listed, and asserts the list, then runs the scenarios above
+  against the expected statuses and stored values. Health for the sink runs
+  was OK with a 250ms duration. The read-back scenarios were: success=false,
+  error=boom and a 1.5s duration on rb_fail; success=true, error=ignored and
+  no duration on rb_okerr; a raw POST built in the test with
+  success=true&duration=1500ms on rb_b5; a wrong token on rb_tok; and the
+  unconfigured key rb_nothere.
+- Checks of the run itself: GATUS_URL unset, and pointed at a dead address,
+  each failed every live test. On a first Gatus, every live assertion was run
+  once against a deliberately wrong expectation and failed. On a fresh Gatus,
+  the kept run's go test -v log held a --- PASS: line for each live test and
+  no --- SKIP line, and its results were joined into this file.
