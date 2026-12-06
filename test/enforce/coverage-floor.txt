@@ -27,6 +27,7 @@
 #   .           measured 51.6%
 #   beacontest  measured 82.4%
 # The root floor was raised on golang:1.26.11 once the Gatus push and its tests
-# landed (measured 61.0% under -count=1).
-. 61
+# landed (measured 61.0% under -count=1), and again at the v0.4.0 release
+# (measured 68.4%, deterministic under -count=1).
+. 68
 beacontest 82
