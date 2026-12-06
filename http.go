@@ -7,6 +7,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -87,9 +88,18 @@ func postForm(ctx context.Context, target string, form url.Values, headers map[s
 	return doRequest(req)
 }
 
+// doRequest sends req and returns the body of a 2xx response. A transport
+// error names the host and the cause and drops the request URL: the client's
+// *url.Error quotes the whole URL, and several channels carry a token in it
+// (a bot token in the path, a webhook URL). The cause stays wrapped with %w,
+// so errors.Is still sees a context error.
 func doRequest(req *http.Request) ([]byte, error) {
 	resp, err := httpClient.Do(req)
 	if err != nil {
+		var ue *url.Error
+		if errors.As(err, &ue) {
+			err = ue.Err
+		}
 		return nil, fmt.Errorf("request to %s: %w", req.URL.Host, err)
 	}
 	defer resp.Body.Close()

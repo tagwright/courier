@@ -81,10 +81,15 @@ scrubs it afterward. There is no redaction layer, and none is claimed.
 
 - Error messages that involve a secret name it by its *name* only. A failed
   resolve reads `resolving secret "smtp_password"`, never the value behind it.
-- An HTTP error names the destination by host, not by full URL. A `url_secret`
-  that resolves to a URL with a token or key embedded in its path or query is
-  reported as the host alone, so that credential does not spill into error text
-  or a caller's logs.
+- An HTTP error names the destination by host, not by full URL. A transport
+  failure (a refused connection, a timeout, a canceled context) reads
+  `request to <host>: <cause>`, with the request URL dropped from the cause, and
+  a non-2xx answer names the host and the status. So a URL that carries a secret
+  in its path or query does not spill into error text or a caller's logs. That
+  covers every channel that puts a secret in the URL: telegram (the bot token
+  in the path), `http` and `webhook` with `url_secret`, and discord, slack and
+  mattermost with `webhook_secret`. A host that wants the URL in a log line
+  must write it itself.
 - A non-2xx response body is truncated to 512 bytes before it is echoed into an
   error, so a misbehaving or hostile receiver cannot balloon or flood an error
   message through the response it returns.
