@@ -41,8 +41,8 @@ func TestSMTPDelivery(t *testing.T) {
 		Settings: map[string]string{
 			"host":       host,
 			"port":       port,
-			"from":       "beacon@beacon-itest.local",
-			"to":         "itest@beacon-itest.local",
+			"from":       "courier@courier-itest.local",
+			"to":         "itest@courier-itest.local",
 			"encryption": "none",
 		},
 	}

@@ -23,7 +23,7 @@
 #     courier is a library (module github.com/tagwright/courier, no main), so
 #     this gate roots at -test here.
 #
-# Needs the Go toolchain and network for the pinned tool; runs in golang:1.25.
+# Needs the Go toolchain and network for the pinned tool; runs in golang:1.26.11.
 set -euo pipefail
 
 # Pin the analyzer version. Bump deliberately, never float, so a toolchain or

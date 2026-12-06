@@ -32,7 +32,7 @@ func randomTopic(t *testing.T) string {
 	if _, err := rand.Read(b[:]); err != nil {
 		t.Fatalf("generating random topic suffix: %v", err)
 	}
-	return "beacon-itest-" + hex.EncodeToString(b[:])
+	return "courier-itest-" + hex.EncodeToString(b[:])
 }
 
 // TestNtfyDelivery proves beacon's ntfy backend actually delivers: it sends

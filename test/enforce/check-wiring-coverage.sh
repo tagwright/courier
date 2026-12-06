@@ -24,7 +24,7 @@
 # first coverage line grabbed would not be the root's. This "." special-case is
 # the one library adaptation over the daemon exemplar's script.
 #
-# Needs the Go toolchain and the module cache; runs in the repo golang:1.25.
+# Needs the Go toolchain and the module cache; runs in the repo golang:1.26.11.
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"

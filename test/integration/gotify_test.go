@@ -13,7 +13,7 @@ import (
 
 // gotifyAdminUser and gotifyAdminPass are the default credentials the
 // gotify/server image ships with. run.sh does not change them, since this
-// harness only ever talks to a throwaway beacon-itest-gotify container.
+// harness only ever talks to a throwaway courier-itest-gotify container.
 const (
 	gotifyAdminUser = "admin"
 	gotifyAdminPass = "admin"
@@ -48,14 +48,14 @@ func TestGotifyDelivery(t *testing.T) {
 
 	var app gotifyApplication
 	httpJSON(t, "POST", server+"/application", gotifyAdminUser, gotifyAdminPass,
-		map[string]string{"name": "beacon-itest-app"}, &app)
+		map[string]string{"name": "courier-itest-app"}, &app)
 	if app.Token == "" {
 		t.Fatal("gotify: application token is empty")
 	}
 
 	var client gotifyClient
 	httpJSON(t, "POST", server+"/client", gotifyAdminUser, gotifyAdminPass,
-		map[string]string{"name": "beacon-itest-client"}, &client)
+		map[string]string{"name": "courier-itest-client"}, &client)
 	if client.Token == "" {
 		t.Fatal("gotify: client token is empty")
 	}

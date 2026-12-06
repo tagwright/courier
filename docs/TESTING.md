@@ -76,21 +76,21 @@ No other backend needed a code change to be testable or to deliver correctly.
 test/integration/run.sh
 ```
 
-This starts `beacon-itest-ntfy`, `beacon-itest-gotify`, and `beacon-itest-mailpit`
-on a `beacon-itest-net` Docker network, waits for each to answer its own health
+This starts `courier-itest-ntfy`, `courier-itest-gotify`, and `courier-itest-mailpit`
+on a `courier-itest-net` Docker network, waits for each to answer its own health
 endpoint, then runs `go test -tags=integration -v ./test/integration/...` inside a
-`golang:1.25` container attached to that same network. Every object the script
-creates is named with the `beacon-itest-` prefix, and nothing else is touched.
+`golang:1.26.11` container attached to that same network. Every object the script
+creates is named with the `courier-itest-` prefix, and nothing else is touched.
 Cleanup runs on exit, whether the run succeeds, fails, or is interrupted, so a
 failed run doesn't leave containers or the network behind.
 
 Flags:
 
 - `--keep` skips cleanup at the end, so you can poke at a failure by hand
-  (`docker logs beacon-itest-ntfy`, etc.). Clean up manually afterward with
-  `docker rm -f beacon-itest-ntfy beacon-itest-gotify beacon-itest-mailpit && docker network rm beacon-itest-net`.
+  (`docker logs courier-itest-ntfy`, etc.). Clean up manually afterward with
+  `docker rm -f courier-itest-ntfy courier-itest-gotify courier-itest-mailpit && docker network rm courier-itest-net`.
 - `--go-image IMAGE` runs the tests in a different Go image (default
-  `golang:1.25`).
+  `golang:1.26.11`, by digest).
 
 The tier 1 delivery tests live behind the `integration` build tag, because they
 need the throwaway containers `run.sh` starts, so `go build ./...`, `go vet ./...`,

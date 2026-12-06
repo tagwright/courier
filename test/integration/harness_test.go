@@ -20,7 +20,7 @@
 // full breakdown.
 //
 // Run via test/integration/run.sh, which starts the tier 1 containers,
-// runs `go test -tags=integration ./test/integration/...` in a golang:1.23
+// runs `go test -tags=integration ./test/integration/...` in a golang:1.26.11
 // container on the same Docker network, and tears everything down after.
 package integration
 
