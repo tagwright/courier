@@ -1,0 +1,12 @@
+testdata/gatus_keys_v5.36.0.json
+
+Source: autogatus, commit 2c69cd5, tests/vectors/gatus_keys_v5.36.0.json
+SHA-256: f8bb3ba5047f15d7fcb305cf0ebb94dac53810b0190b662ff3fc5490367adfc5
+Licence: Apache-2.0, copyright techgaud. Apache-2.0 is compatible with this
+module's GPL-3.0-or-later in this direction.
+Status: copied byte for byte, unmodified. Do not edit it.
+
+What it is: 77 endpoint keys, each pushed to Gatus v5.36.0
+(ghcr.io/twin/gatus@sha256:c5f210d095fa78e6efaa20ffeb14803f2ba4f10615e16a6d12087697149617f0)
+by autogatus's Python pusher (requests 2.34.2, urllib3 2.8.0), with the request
+target the pusher sent and the HTTP status Gatus answered.
