@@ -192,3 +192,8 @@ as URL query parameters, since the external-endpoint API takes no request body.
 | `url` | yes | the Gatus base URL. |
 | `endpoint_key` | yes | the external endpoint's key, the `group_endpoint-name` path segment configured for it in Gatus. |
 | `token_secret` | no | bearer token, sent as an Authorization header when set. |
+
+This sink reports one fixed `endpoint_key` per sink. A program that pushes to
+many endpoints, or that wants the answer and its own HTTP client, calls
+`GatusPusher.Push` with the key per call instead. See its doc comment in
+`gatus_push.go`.

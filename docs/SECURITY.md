@@ -89,7 +89,9 @@ scrubs it afterward. There is no redaction layer, and none is claimed.
   covers every channel that puts a secret in the URL: telegram (the bot token
   in the path), `http` and `webhook` with `url_secret`, and discord, slack and
   mattermost with `webhook_secret`. A host that wants the URL in a log line
-  must write it itself.
+  must write it itself. The one exception is the Gatus push (`GatusPusher`),
+  whose transport error keeps the URL. That URL holds the endpoint key and the
+  status text and no secret, because the push's token travels in a header.
 - A non-2xx response body is truncated to 512 bytes before it is echoed into an
   error, so a misbehaving or hostile receiver cannot balloon or flood an error
   message through the response it returns.
@@ -100,6 +102,25 @@ is the point of the channel. courier does not inspect that content, so if a host
 places a secret into a notification body or field, the log channel will write
 it. Keeping credentials out of notification content is the host's call, not
 something the library can enforce.
+
+## The Gatus push
+
+`GatusPusher.Push` is the one path where the host, not a settings map, names the
+destination and the content on every call.
+
+- The token comes from the host's function on every push, and it travels only in
+  the `Authorization` header. It is never in the URL and never in an error text.
+  A token that resolves to an error or to an empty string sends nothing.
+- A transport error carries the full request URL with its query, and that query
+  holds the endpoint key and the status text. A host must not put a secret in
+  either. The error also wraps the client's own error, so a host that logs it
+  logs the URL.
+- `HTTPStatusError.Error()` truncates the response body to 512 bytes, as the
+  other channels do. `Body` holds every byte as read, so a host that logs or
+  stores it bounds it first.
+- TLS, proxies and redirects belong to the `*http.Client` the host passes in.
+  courier does not force TLS, and a base URL that names `http://` is honored as
+  written.
 
 ## Transport
 
