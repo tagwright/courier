@@ -13,8 +13,8 @@ import (
 	"github.com/tagwright/courier"
 )
 
-// These tests are the fail-closed guard for the backend/sink registry (task
-// #616): courier.New must REJECT a Config that names a Type nobody registered,
+// These tests are the fail-closed guard for the backend/sink registry:
+// courier.New must REJECT a Config that names a Type nobody registered,
 // never silently drop the channel and hand back a Beacon that looks fine while
 // alerts go nowhere. A label typo is the silent failure mode of a config-driven
 // notifier, and "fail closed, allowlists over denylists" is canon. Each test
@@ -120,8 +120,8 @@ func TestRegisterBackendDuplicatePanics(t *testing.T) {
 	courier.RegisterBackend(typ, ctor)
 }
 
-// TestNewNilResolverSubstitutesSafeDefault proves the nil-resolver guard in New
-// (task #513): a host with no secrets to offer may pass a nil SecretResolver, and
+// TestNewNilResolverSubstitutesSafeDefault proves the nil-resolver guard in New:
+// a host with no secrets to offer may pass a nil SecretResolver, and
 // New must neither panic nor hand that nil straight to a factory. Instead it
 // substitutes a resolver that errors on every lookup, so backend and sink
 // factories can call resolve unconditionally. This registers a backend that

@@ -14,7 +14,7 @@ import (
 
 // LogBackend is the always-on fallback floor: it depends on nothing outside the
 // standard library and is what a Config falls back to when no other channel is
-// configured or reachable (task #618). Its contract is that Send NEVER errors,
+// configured or reachable. Its contract is that Send NEVER errors,
 // because the floor is not allowed to be the reason a notification is lost.
 // These are internal (package courier) tests because formatLine, slogLevel, and
 // slogAttrs are unexported, matching webhook_test.go's package.

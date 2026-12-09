@@ -13,7 +13,7 @@ import (
 	"github.com/tagwright/courier"
 )
 
-// These tests exercise Beacon.Notify's multi-channel fan-out (task #617): the
+// These tests exercise Beacon.Notify's multi-channel fan-out: the
 // documented contract is that one channel failing still ATTEMPTS the others and
 // every failure lands in the errors.Join result, never swallowed. beacontest.New
 // wires only a single capture channel, so, like report_test.go's capSink for the
@@ -131,7 +131,7 @@ func TestNotifyFansOutToAllChannels(t *testing.T) {
 	}
 }
 
-// TestNotifyOneChannelFailingStillAttemptsOthers is the core #617 assertion: a
+// TestNotifyOneChannelFailingStillAttemptsOthers is the core assertion: a
 // failing channel A must not stop channel B, and the failure is SURFACED as a
 // non-nil error, not swallowed. A dropped alert that reports success is the exact
 // silent-failure class this suite exists to catch.

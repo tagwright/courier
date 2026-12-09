@@ -1,4 +1,4 @@
-# Live integration harness attestation (tagwright Testing Standard, task #548).
+# Live integration harness attestation (tagwright Testing Standard).
 #
 # This file records the last full operator-run of the harness. courier's harness
 # (run.sh) drives only throwaway, self-hostable servers (ntfy, gotify, mailpit)

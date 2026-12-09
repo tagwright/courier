@@ -1,5 +1,5 @@
-# Statement-coverage floors for courier (Testing Standard enforceability layer,
-# task #552). Format: "<package> <floor-percent>", one per line, blank lines and
+# Statement-coverage floors for courier (Testing Standard enforceability layer).
+# Format: "<package> <floor-percent>", one per line, blank lines and
 # #-comments ignored. A path of "." is the flat root package.
 #
 # courier is a LIBRARY (module github.com/tagwright/courier, no main package), so
