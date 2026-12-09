@@ -11,7 +11,7 @@
 # Never commit decrypted secrets
 *.sops.decrypted
 
-# Internal project context lives in Nate's private projects-docs repo, not here.
+# Internal project context is kept outside this repo.
 # docs/ stays public: it is user-facing library documentation.
 /CLAUDE.md
 /CHARTER.md
